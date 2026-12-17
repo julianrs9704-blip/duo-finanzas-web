@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUO Finanzas — Gastos Personales y en Pareja</title>
+    <meta name="description" content="DUO Finanzas es la aplicación Android minimalista para llevar tus gastos personales privados, gastos compartidos en pareja, topes mensuales y recordatorios de corte.">
+    <style>
+        :root {
+            --bg: #000000;
+            --card: #101016;
+            --inset: #06060A;
+            --border: #303040;
+            --text: #FFFFFF;
+            --muted: #D4D4E0;
+            --accent: #FFFFFF;
+            --on-accent: #000000;
+            --green: #7CE8AC;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 32px 20px 64px;
+        }
+        .container { max-width: 780px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 28px 0 36px;
+        }
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; }
+        .subtitle { color: var(--muted); font-size: 1.05rem; margin-top: 8px; }
+        .card {
+            background: var(--card);
+            border: 1.25px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+        .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .inset {
+            background: var(--inset);
+            border: 1px solid #262634;
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .inset h3 { font-size: 1rem; margin-bottom: 6px; }
+        .inset p { color: var(--muted); font-size: 0.92rem; }
+        .pill {
+            display: inline-block;
+            background: rgba(124, 232, 172, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(124, 232, 172, 0.35);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .btn-primary { background: var(--accent); color: var(--on-accent); }
+        .btn-secondary {
+            background: #1B1B26;
+            color: var(--text);
+            border: 1.25px solid #525268;
+        }
+        footer {
+            text-align: center;
+            color: #B4B4C2;
+            font-size: 0.85rem;
+            margin-top: 32px;
+        }
+        footer a { color: #FFFFFF; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-badge">D</div>
+            <h1>DUO Finanzas</h1>
+            <p class="subtitle">Control claro de gastos personales y en pareja para Android</p>
+        </header>
+
+        <section class="card">
+            <span class="pill">Privacidad Offline-First + Nube Segura</span>
+            <h2>Tu dinero en orden, solo o en pareja</h2>
+            <p style="color: var(--muted);">
+                DUO Finanzas te permite registrar gastos diarios en segundos, definir topes mensuales con ritmo diario,
+                programar cortes de servicios y arriendo con alertas anticipadas, y dividir cuentas en pareja por porcentaje (%)
+                o por monto exacto en dinero ($).
+            </p>
+            <div class="grid">
+                <div class="inset">
+                    <h3>Gastos Personales Privados</h3>
+                    <p>Tus gastos marcados como personales permanecen aislados y nunca son visibles para tu pareja.</p>
+                </div>
+                <div class="inset">
+                    <h3>División Exacta en Pareja</h3>
+                    <p>Reparte por porcentaje o por valor exacto en pesos sin errores de redondeo.</p>
+                </div>
+                <div class="inset">
+                    <h3>Topes y Cortes Mensuales</h3>
+                    <p>Controla tu límite mensual y recibe alertas 5 días antes, 1 día antes y el día del corte.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Documentación y Privacidad</h2>
+            <p style="color: var(--muted);">
+                Consulta cómo protegemos tu cuenta de Google y tus registros financieros sincronizados:
+            </p>
+            <div class="links">
+                <a class="btn btn-primary" href="./privacidad.html">Política de Privacidad</a>
+                <a class="btn btn-secondary" href="./terminos.html">Términos de Uso</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>DUO Finanzas · Desarrollado por JulianRodriguezS</p>
+            <p style="margin-top: 6px;">Contacto de soporte: <a href="mailto:julianrodriguezs@users.noreply.github.com">julianrodriguezs@users.noreply.github.com</a></p>
+        </footer>
+    </div>
+</body>
+</html>

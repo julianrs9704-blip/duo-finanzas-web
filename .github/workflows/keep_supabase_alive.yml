@@ -1,0 +1,26 @@
+name: Keep Supabase Active (DUO Finanzas)
+
+on:
+  schedule:
+    # Ejecuta cada 4 días para evitar que Supabase Plan Free se pause tras 7 días de inactividad
+    - cron: '0 13 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Auth Settings
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Configura SUPABASE_URL y SUPABASE_ANON_KEY en Settings -> Secrets -> Actions."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/auth/v1/settings")
+          echo "Supabase HTTP status: $code"
+          test "$code" = "200"
